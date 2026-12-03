@@ -11,6 +11,16 @@
 // Revisi sesi Welly (perbaikan thinking_revised): konstanta dipisah dari
 // fungsi tulis, dan pembuatan direktori output dibuat eksplisit supaya
 // program tetap jalan walau /output belum ada.
+//
+// Pemakaian:
+//   - Di container grader make.fun: jalankan `node main.ts` apa adanya;
+//     program menulis ke /output/entry.txt.
+//   - Di mesin lokal untuk uji: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`,
+//     lalu baca out/entry.txt — isinya harus persis 44 byte di bawah ini.
+//   - Jangan ubah ENTRY_LINE tanpa kunci ulang daftar final Fadan, karena
+//     isi file output inilah yang dinilai judge, bukan kode programnya.
+//   - Deterministik: tidak ada acak, jam, atau input luar — dua kali jalan
+//     selalu menghasilkan byte yang sama.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -18,9 +28,15 @@ import { join } from "node:path";
 /** Baris Entry 1 yang terkunci — jangan diubah tanpa kunci ulang Fadan. */
 const ENTRY_LINE = "MALACHAR, Devourer of a Thousand Final Saves";
 
-/** Direktori output grader; env hanya untuk uji lokal di luar container. */
+/**
+ * Direktori output grader.
+ * MAKEFUN_OUTPUT_DIR hanya dipakai untuk uji lokal di luar container;
+ * kalau env itu tidak di-set (atau kosong), pakai /output bawaan grader.
+ */
 function outputDir(): string {
-  return process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  const override = process.env.MAKEFUN_OUTPUT_DIR;
+  if (override !== undefined && override.length > 0) return override;
+  return "/output";
 }
 
 /** Tulis baris entry persis apa adanya (UTF-8, tanpa tambahan newline). */
