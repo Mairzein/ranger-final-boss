@@ -1,7 +1,7 @@
-// Name the Final Boss — Entry 9 (RANGER.CO / Welly, Divisi Growth)
+// Name the Final Boss — Entry 10 ALL-IN (RANGER.CO / Welly, Divisi Growth)
 // Baris entry berasal dari daftar final terkunci Fadan (Alur 4, Welly):
-// work/final-boss/daftar_final_10.md, Entry 9. Isi output: tepat 36 karakter,
-// tanpa newline di akhir.
+// work/final-boss/daftar_final_10.md, Entry 10. Isi output: tepat 35 karakter,
+// tanpa newline di akhir. Entry ini WAJIB submit terakhir sebelum 09:20 WIB.
 //
 // Program menulis baris itu ke /output/entry.txt (BUKAN stdout).
 // Gate make.fun: UTF-8, 1-60 karakter, bukan spasi saja.
@@ -16,7 +16,7 @@
 //   - Di container grader make.fun: jalankan `node main.ts` apa adanya;
 //     program menulis ke /output/entry.txt.
 //   - Di mesin lokal untuk uji: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`,
-//     lalu baca out/entry.txt — isinya harus persis 36 byte di bawah ini.
+//     lalu baca out/entry.txt — isinya harus persis 35 byte di bawah ini.
 //   - Jangan ubah ENTRY_LINE tanpa kunci ulang daftar final Fadan, karena
 //     isi file output inilah yang dinilai judge, bukan kode programnya.
 //   - Deterministik: tidak ada acak, jam, atau input luar — dua kali jalan
@@ -25,8 +25,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** Baris Entry 9 yang terkunci — jangan diubah tanpa kunci ulang Fadan. */
-const ENTRY_LINE = "PIP, The Toy That Outlived Its Maker";
+/** Baris Entry 10 All-in yang terkunci — jangan diubah tanpa kunci ulang Fadan. */
+const ENTRY_LINE = "NOTHING, The Boss After the Credits";
 
 /**
  * Direktori output grader.
