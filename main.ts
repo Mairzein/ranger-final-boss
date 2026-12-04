@@ -1,6 +1,6 @@
-// Name the Final Boss — Entry 2 (RANGER.CO / Welly, Divisi Growth)
+// Name the Final Boss — Entry 3 (RANGER.CO / Welly, Divisi Growth)
 // Baris entry berasal dari daftar final terkunci Fadan (Alur 4, Welly):
-// work/final-boss/daftar_final_10.md, Entry 2. Isi output: tepat 41 karakter,
+// work/final-boss/daftar_final_10.md, Entry 3. Isi output: tepat 41 karakter,
 // tanpa newline di akhir.
 //
 // Program menulis baris itu ke /output/entry.txt (BUKAN stdout).
@@ -25,8 +25,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** Baris Entry 2 yang terkunci — jangan diubah tanpa kunci ulang Fadan. */
-const ENTRY_LINE = "VELMORA, Queen of the Last Loading Screen";
+/** Baris Entry 3 yang terkunci — jangan diubah tanpa kunci ulang Fadan. */
+const ENTRY_LINE = "ZERO, The One Who Waits After the Credits";
 
 /**
  * Direktori output grader.
